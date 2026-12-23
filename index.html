@@ -330,7 +330,18 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--m);outline-offset:4
 .contact{padding:clamp(80px,10vw,130px) 0 clamp(60px,7vw,90px)}
 .contact .wrap{width:100%}
 .contact h2{font-size:clamp(64px,15vw,calc(240px*var(--k)));letter-spacing:-.06em;line-height:.86;margin-bottom:36px}
-.contact .row2{display:flex;justify-content:space-between;align-items:end;gap:32px;flex-wrap:wrap}
+.contact .row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,5vw,80px);align-items:start}
+.contact .left{display:grid;gap:28px}
+.cform{position:relative;display:grid;gap:16px;padding:clamp(22px,3vw,36px);border-radius:28px;background:rgba(18,18,24,.62);border:1px solid var(--line);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
+.cform label{display:grid;gap:8px;color:var(--mute);font-size:calc(14px*var(--k))}
+.cform input,.cform textarea{font:inherit;font-size:calc(16px*var(--k));color:var(--ink);background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:14px;padding:14px 16px;outline:none;resize:vertical;transition:border-color .3s,background .3s}
+.cform input:focus,.cform textarea:focus{border-color:rgba(255,46,136,.6);background:rgba(255,255,255,.07)}
+.cform .bad{border-color:#ff5a5a}
+.sbtn{justify-self:start;cursor:pointer;border:0;color:var(--ink);font-family:inherit}
+.sbtn[disabled]{opacity:.6;cursor:wait}
+.contact .fmsg{margin:0;min-height:1.4em;max-width:none;font-size:calc(15px*var(--k));color:#c6c7cf}
+.contact .fmsg.ok{color:#30d158}.contact .fmsg.err{color:#ff8a8a}
+@media(max-width:860px){.contact .row2{grid-template-columns:1fr}}
 .contact p{margin:0;max-width:34ch;font-size:clamp(18px,1.6vw,calc(21px*var(--k)));color:#c6c7cf}
 .ways{display:grid;gap:10px;min-width:min(100%,380px)}
 .way{display:flex;justify-content:space-between;gap:16px;padding:18px 22px;border-radius:18px;background:rgba(18,18,24,.62);border:1px solid var(--line);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
@@ -343,11 +354,24 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
   <div class="lbl rv">Contact</div>
   <h2 class="rv">Let's<br><span class="gt">talk.</span></h2>
   <div class="row2">
-    <p class="rv">Working out what AI should do for your organisation, or building a strategy team? I'd love to hear from you.</p>
-    <div class="ways rv">
-      <a class="way" href="mailto:akarsh.nadagoud@gmail.com"><span>Email</span><span>akarsh.nadagoud@gmail.com</span></a>
-      <a class="way" href="https://www.linkedin.com/in/akarsh-nadagoud" target="_blank" rel="noopener"><span>LinkedIn</span><span>akarsh-nadagoud ↗</span></a>
+    <div class="left">
+      <p class="rv">Working out what AI should do for your organisation, or building a strategy team? I'd love to hear from you.</p>
+      <div class="ways rv">
+        <a class="way" href="mailto:akarsh.nadagoud@gmail.com"><span>Email</span><span>akarsh.nadagoud@gmail.com</span></a>
+        <a class="way" href="https://www.linkedin.com/in/akarsh-nadagoud" target="_blank" rel="noopener"><span>LinkedIn</span><span>akarsh-nadagoud ↗</span></a>
+      </div>
     </div>
+    <form class="cform rv" id="cform" action="https://formsubmit.co/akarsh.nadagoud@gmail.com" method="POST" novalidate>
+      <label>Name<input name="name" type="text" autocomplete="name" required></label>
+      <label>Email<input name="email" type="email" autocomplete="email" required></label>
+      <label>Message<textarea name="message" rows="5" required></textarea></label>
+      <input type="text" name="_honey" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+      <input type="hidden" name="_subject" value="New message from akarshnadagoud.com">
+      <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="_captcha" value="false">
+      <button class="gbtn sbtn" type="submit"><span class="bl">Send message</span> <span aria-hidden="true">→</span></button>
+      <p class="fmsg" id="fmsg" role="status" aria-live="polite"></p>
+    </form>
   </div>
 </div></section>
 </main>
@@ -471,6 +495,17 @@ if(window.THREE){try{
  requestAnimationFrame(loop);
 }catch(err){}}
 }
+
+/* contact form */
+(()=>{const f=document.getElementById('cform');if(!f)return;const m=document.getElementById('fmsg'),b=f.querySelector('button');
+f.addEventListener('submit',async e=>{e.preventDefault();m.className='fmsg';m.textContent='';
+ let bad=false;f.querySelectorAll('[required]').forEach(i=>{const v=i.value.trim(),ok=v&&(i.type!=='email'||/^\S+@\S+\.\S+$/.test(v));i.classList.toggle('bad',!ok);if(!ok)bad=true});
+ if(bad){m.className='fmsg err';m.textContent='Please fill in your name, a valid email and a message.';return}
+ b.disabled=true;m.textContent='Sending...';
+ try{const r=await fetch('https://formsubmit.co/ajax/akarsh.nadagoud@gmail.com',{method:'POST',headers:{'Accept':'application/json'},body:new FormData(f)});
+  const j=await r.json();if(r.ok&&(j.success===true||j.success==='true')){f.reset();m.className='fmsg ok';m.textContent='Thank you. Your message is on its way and I will reply soon.'}else throw 0}
+ catch(_){m.className='fmsg err';m.textContent='Could not send. Please email me directly at akarsh.nadagoud@gmail.com.'}
+ b.disabled=false})})();
 </script>
 </body>
 </html>
