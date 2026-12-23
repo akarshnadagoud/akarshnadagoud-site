@@ -335,6 +335,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--m);outline-offset:4
 .ways{display:grid;gap:10px;min-width:min(100%,380px)}
 .way{display:flex;justify-content:space-between;gap:16px;padding:18px 22px;border-radius:18px;background:rgba(18,18,24,.62);border:1px solid var(--line);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
 .way span:first-child{color:var(--mute)}
+a.way{transition:border-color .4s,transform .5s var(--ease)}a.way:hover{border-color:rgba(255,46,136,.5);transform:translateY(-2px)}
 footer{padding:28px 0 40px;color:#6d6e78;font-size:calc(14px*var(--k))}
 footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:28px}
 </style>
@@ -344,9 +345,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
   <div class="row2">
     <p class="rv">Working out what AI should do for your organisation, or building a strategy team? I'd love to hear from you.</p>
     <div class="ways rv">
-      <div class="way"><span>Email</span><span class="blank">Add your email</span></div>
-      <div class="way"><span>LinkedIn</span><span class="blank">Add profile link</span></div>
-      <div class="way"><span>CV</span><span class="blank">Add CV link</span></div>
+      <a class="way" href="mailto:akarsh.nadagoud@gmail.com"><span>Email</span><span>akarsh.nadagoud@gmail.com</span></a>
+      <a class="way" href="https://www.linkedin.com/in/akarsh-nadagoud" target="_blank" rel="noopener"><span>LinkedIn</span><span>akarsh-nadagoud ↗</span></a>
     </div>
   </div>
 </div></section>
