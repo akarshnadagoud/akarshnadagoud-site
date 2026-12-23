@@ -113,22 +113,55 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--m);outline-offset:4
 <section class="say" id="about">
   <div class="wrap">
     <div class="lbl">About</div>
-    <p class="big" id="words">Most AI projects fail for business reasons, not technical ones. I start with the *right* *question,* find where AI genuinely moves the answer, and help leaders decide what to do first.</p>
+    <p class="big" id="words">I connect *strategy* with *execution,* so good ideas become *working* *solutions.*</p>
   </div>
 </section>
 
 <style>
-.story{padding:clamp(32px,4vw,56px) 0 clamp(80px,9vw,120px)}
-.story .cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,64px);max-width:980px}
-.story p{margin:0;color:#b4b5bf;font-size:calc(18px*var(--k))}
-@media(max-width:760px){.story .cols{grid-template-columns:1fr}}
+.story{padding:clamp(40px,5vw,72px) 0 clamp(80px,9vw,120px)}
+.story .intro{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,72px);max-width:calc(1040px*var(--k))}
+.story .intro p{margin:0;color:#b4b5bf;font-size:calc(18px*var(--k))}
+.story .intro p b{color:var(--ink);font-weight:500}
+.sg{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px;margin-top:clamp(40px,5vw,72px)}
+.sc{position:relative;border-radius:28px;padding:clamp(24px,3vw,40px);background:rgba(18,18,24,.62);border:1px solid var(--line);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);transition:border-color .5s,transform .6s var(--ease)}
+.sc:hover{border-color:rgba(255,46,136,.45);transform:translateY(-4px)}
+.sc h3{font-size:calc(15px*var(--k));font-weight:500;letter-spacing:0;color:var(--mute);margin-bottom:22px;display:flex;gap:10px;align-items:center;font-family:Inter,sans-serif}
+.sc h3::before{content:"";width:22px;height:1px;background:var(--grad)}
+.sc ul{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.sc li{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:16px;padding:18px 0;border-top:1px solid var(--line);align-items:baseline}
+.sc li:first-child{border-top:0;padding-top:0}
+.sc li strong{font-family:"Inter Tight",sans-serif;font-weight:600;font-size:calc(22px*var(--k));letter-spacing:-.03em;color:var(--ink)}
+.sc li span{color:#b4b5bf;font-size:calc(16px*var(--k))}
+.sc.del li{grid-template-columns:1fr;gap:10px}
+.sc.del .chips{display:flex;flex-wrap:wrap;gap:8px}
+.sc.del .chips i{font-style:normal;font-size:calc(14px*var(--k));padding:7px 13px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid var(--line);color:#c6c7cf}
+.story .cta{margin-top:clamp(32px,4vw,52px)}
+@media(max-width:900px){.sg{grid-template-columns:1fr}}
+@media(max-width:760px){.story .intro{grid-template-columns:1fr}.sc li{grid-template-columns:1fr;gap:6px}}
 </style>
 <section class="story"><div class="wrap">
-  <div class="cols">
-    <p class="rv">I work remotely from India with a Melbourne-based technology company, between clients, engineers and the business: understanding what a client truly needs, mapping how things work today, and shaping solutions that hold up in the real world.</p>
-    <p class="rv">That work has taken me from hospital wards to food businesses, close to the data and workflows that AI depends on. My focus is AI strategy: choosing the bets worth making, building the case for them, and turning them into results people can measure.</p>
+  <div class="intro">
+    <p class="rv">I am a strategy-focused professional with an <b>MBA from Australia</b> and experience in business analysis and product ownership. I help organisations make informed decisions about where to invest, what to change and how to deliver it.</p>
+    <p class="rv">My approach begins with the business objective. I examine how work is done today, assess the available data and understand what stakeholders and users need. I then prioritise options on <b>value, cost, feasibility and risk</b>, and turn them into practical delivery plans.</p>
   </div>
-  <p class="note">Draft text, written as a starting point. Edit it so it sounds like you before going live.</p>
+  <div class="sg">
+    <div class="sc rv">
+      <h3>Areas of focus</h3>
+      <ul>
+        <li><strong>AI strategy</strong><span>Use case selection, organisational readiness and adoption planning.</span></li>
+        <li><strong>Digital strategy</strong><span>Process improvement, platforms and customer experience.</span></li>
+        <li><strong>Business strategy</strong><span>Market assessment, prioritisation and implementation planning.</span></li>
+      </ul>
+    </div>
+    <div class="sc del rv">
+      <h3>Delivery experience</h3>
+      <ul>
+        <li><strong>Business analysis</strong><div class="chips"><i>Requirements gathering</i><i>Process mapping</i><i>Stakeholder engagement</i><i>Data analysis</i></div></li>
+        <li><strong>Product ownership</strong><div class="chips"><i>Product vision</i><i>Roadmaps</i><i>Backlog prioritisation</i><i>Agile delivery</i></div></li>
+      </ul>
+    </div>
+  </div>
+  <div class="cta rv"><a class="gbtn" href="#contact">Get in touch <span aria-hidden="true">→</span></a></div>
 </div></section>
 
 <style>
